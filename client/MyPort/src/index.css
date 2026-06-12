@@ -1,82 +1,150 @@
+@import "tailwindcss";
+
+/* ── Theme tokens (Tailwind v4 CSS-first config) ─────────────────────────── */
+@theme {
+  --color-background: #F7F9FC;
+  --color-surface: #FFFFFF;
+  --color-primary: #3B82F6;
+  --color-primary-dark: #2563EB;
+  --color-secondary: #14B8A6;
+  --color-secondary-dark: #0D9488;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-border: #E2E8F0;
+  --color-success: #22C55E;
+  --color-glass: rgba(247, 249, 252, 0.8);
+  --color-card-shadow: rgba(20, 30, 60, 0.06);
+  --color-glow-primary: rgba(59, 130, 246, 0.4);
+  --color-glow-secondary: rgba(20, 184, 166, 0.4);
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-card: 0 4px 24px rgba(20, 30, 60, 0.06);
+  --shadow-card-hover: 0 8px 40px rgba(20, 30, 60, 0.12);
+  --shadow-nav: 0 1px 12px rgba(20, 30, 60, 0.08);
+  --shadow-glow-primary: 0 0 20px rgba(59, 130, 246, 0.3);
+  --shadow-glow-secondary: 0 0 20px rgba(20, 184, 166, 0.3);
+}
+
+/* ── Base resets & globals ────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
 body {
- margin: 0;
- font-family: Arial, sans-serif;
- background: #f4f6fb;
- color: #222;
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.container {
- width: 90%;
- max-width: 1000px;
- margin: auto;
+::selection {
+  background: var(--color-primary);
+  color: white;
 }
 
-.navbar {
- display: flex;
- justify-content: space-between;
- align-items: center;
- padding: 20px 0;
+/* ── Scrollbar styling ────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
 }
 
-.navbar a {
- margin-left: 15px;
- text-decoration: none;
- color: #222;
- font-weight: bold;
+/* ── Gradient mesh animation (Hero background) ────────────────────────────── */
+@keyframes mesh-drift-1 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25%      { transform: translate(15%, -10%) scale(1.1); }
+  50%      { transform: translate(-5%, 15%) scale(0.95); }
+  75%      { transform: translate(-15%, -5%) scale(1.05); }
+}
+@keyframes mesh-drift-2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25%      { transform: translate(-20%, 10%) scale(1.05); }
+  50%      { transform: translate(10%, -15%) scale(1.1); }
+  75%      { transform: translate(5%, 20%) scale(0.9); }
+}
+@keyframes mesh-drift-3 {
+  0%, 100% { transform: translate(0%, 0%) scale(1.05); }
+  33%      { transform: translate(20%, 15%) scale(0.95); }
+  66%      { transform: translate(-10%, -20%) scale(1.1); }
 }
 
-.hero {
- text-align: center;
- padding: 80px 20px;
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.mesh-blob-1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+  animation: mesh-drift-1 20s ease-in-out infinite;
+}
+.mesh-blob-2 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+  top: 20%;
+  right: -10%;
+  animation: mesh-drift-2 25s ease-in-out infinite;
+}
+.mesh-blob-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #818CF8 0%, transparent 70%);
+  bottom: -15%;
+  left: 30%;
+  animation: mesh-drift-3 22s ease-in-out infinite;
 }
 
-section {
- margin: 50px 0;
+/* ── Typing cursor blink ──────────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.typing-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--color-primary);
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
 }
 
-.skills-list {
- display: flex;
- flex-wrap: wrap;
- gap: 10px;
- list-style: none;
- padding: 0;
+/* ── Timeline progress line animation ─────────────────────────────────────── */
+@keyframes timeline-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50%      { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+}
+.timeline-dot-active {
+  animation: timeline-pulse 2s ease-in-out infinite;
 }
 
-.skills-list li {
- background: #dde7ff;
- padding: 10px 14px;
- border-radius: 8px;
+/* ── Skill tag glow on hover ──────────────────────────────────────────────── */
+.skill-tag {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-.projects-grid {
- display: grid;
- grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
- gap: 20px;
-}
-
-.project-card {
- background: white;
- padding: 20px;
- border-radius: 10px;
- box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-}
-
-.contact-form {
- display: flex;
- flex-direction: column;
- gap: 12px;
-}
-
-.contact-form input,
-.contact-form textarea {
- padding: 12px;
- font-size: 16px;
-}
-
-.contact-form button {
- padding: 12px;
- border: none;
- background: #222;
- color: white;
- cursor: pointer;
+.skill-tag:hover {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3), 0 0 40px rgba(59, 130, 246, 0.1);
+  transform: scale(1.05);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
