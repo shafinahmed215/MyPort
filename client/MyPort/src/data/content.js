@@ -133,6 +133,15 @@ export const projectsData = [
     github: "https://github.com/shafinahmed215/MyPort",
     demo: "#",
   },
+  {
+    id: 3,
+    title: "Ustaad Application",
+    description:
+      "A complete MERN stack application built with MongoDB, Express, React, and Node.js. Focuses on full-stack web development and robust backend API integration.",
+    tech: ["React", "Node.js", "MongoDB", "Express", "Tailwind CSS"],
+    github: "https://github.com/albrud199/Ustaad-Application-MERN-STACK.git",
+    demo: "#",
+  },
 ];
 
 // ─── Contact / Social ────────────────────────────────────────────────────────
