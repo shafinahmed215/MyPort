@@ -22,7 +22,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] }}
+          transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         >
           <h1 className="font-heading font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-text-primary mb-4 tracking-tight">
             {heroData.name}
@@ -32,18 +32,18 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 1.3, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="mb-6"
         >
           <p className="font-heading text-xl sm:text-2xl md:text-3xl text-primary font-medium h-10">
-            <TypingEffect strings={heroData.roles} />
+            <TypingEffect strings={heroData.roles} typingSpeed={80} deletingSpeed={40} pauseTime={800} />
           </p>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+          transition={{ duration: 1.4, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="text-text-secondary text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-4 leading-relaxed"
         >
           {heroData.tagline}
@@ -52,7 +52,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
+          transition={{ duration: 1.0, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="flex items-center justify-center gap-2 text-text-secondary text-sm mb-10"
         >
           <MapPin size={16} className="text-secondary" />
@@ -62,7 +62,7 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 1.1, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4"
         >
           <a
@@ -88,7 +88,7 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
+        transition={{ duration: 1.2, delay: 1.6, ease: [0.22, 1, 0.36, 1] }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
       >
         <motion.div
